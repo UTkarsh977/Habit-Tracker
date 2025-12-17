@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker Dashboard</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .habit-card {
+            transition: all 0.3s ease;
+        }
+        .habit-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+
+<div class="container mx-auto px-4 py-8 max-w-6xl">
+
+    <!-- Header -->
+    <header class="text-center mb-12">
+        <h1 class="text-5xl font-bold bg-gradient-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent">
+            Habit Tracker
+        </h1>
+        <p class="text-gray-600 mt-2">Build consistency, one day at a time</p>
+    </header>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="glass-effect rounded-2xl p-6 text-center">
+            <div class="text-3xl font-bold text-primary-600" id="activeHabits">0</div>
+            <div class="text-sm text-gray-600 uppercase">Active Habits</div>
+        </div>
+        <div class="glass-effect rounded-2xl p-6 text-center">
+            <div class="text-3xl font-bold text-green-600" id="totalStreak">0</div>
+            <div class="text-sm text-gray-600 uppercase">Total Streak</div>
+        </div>
+        <div class="glass-effect rounded-2xl p-6 text-center">
+            <div class="text-3xl font-bold text-orange-600" id="completionRate">0%</div>
+            <div class="text-sm text-gray-600 uppercase">Completion Rate</div>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="glass-effect rounded-2xl p-6 mb-8 text-center" style="height: 200px;">
+        <h3 class="font-semibold mb-2">Habits Completion</h3>
+        <canvas id="habitChart" style="height: 100%; width: 100%;"></canvas>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+            <div class="glass-effect rounded-2xl p-6 mb-6">
+                <h3 class="font-semibold mb-3">Quick Actions</h3>
+                <button class="w-full bg-gradient-to-r from-primary-500 to-indigo-500 text-white py-2 rounded-xl">
+                    <i class="fas fa-plus mr-2"></i>Add New Habit
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-3 space-y-6">
+
+            <!-- Add Habit Form -->
+            <div class="glass-effect rounded-2xl p-6">
+                <h2 class="text-xl font-semibold mb-4">Add New Habit</h2>
+                <form id="habitForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" placeholder="Habit name" class="p-3 border rounded-xl outline-none" required>
+                    <input type="number" placeholder="Goal" class="p-3 border rounded-xl outline-none" min="1" required>
+                    <button type="submit" class="bg-gradient-to-r from-primary-500 to-indigo-500 text-white rounded-xl">
+                        Add Habit
+                    </button>
+                </form>
+            </div>
+
+            <!-- Habit List -->
+            <div>
+                <h2 class="text-2xl font-bold mb-4">Today's Habits</h2>
+                <div id="habitsContainer" class="space-y-4">
+                    <!-- JS will inject habits here -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Main JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
